@@ -1,0 +1,43 @@
+﻿name: Deploy frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-frontend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check site files
+        run: test -s site/index.html
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::931088071092:role/github-actions-cloud-resume-deploy
+          aws-region: ap-northeast-2
+
+      - name: Upload site to S3
+        run: aws s3 sync site/ s3://jinho-cloud-resume-challenge-site/ --only-show-errors
+
+      - name: Invalidate CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id E21FDIF6BINM0L --paths "/*"

@@ -49,3 +49,10 @@
 /* Keep the longer introduction title readable in the compact column. */
 .bridge-intro h2{font-size:clamp(28px,2.65vw,35px);line-height:1.45}
 @media(max-width:760px){.bridge-intro h2{font-size:30px}}
+
+/* Bring the selected photo to the middle without hover flicker as it moves. */
+.mag-photo{transition:transform .65s cubic-bezier(.22,.8,.22,1),box-shadow .4s,opacity .4s}
+.mag-photo.is-centered{z-index:6;transform:translate(var(--center-x),var(--center-y)) rotate(0deg) scale(var(--center-scale));box-shadow:0 35px 75px #0006;opacity:1}
+.has-centered-photo .mag-photo:not(.is-centered){opacity:.42}
+.has-centered-photo .mag-handwritten,.has-centered-photo .mag-spark{opacity:.35;transition:opacity .4s}
+@media(prefers-reduced-motion:reduce){.mag-photo{transition:none}}

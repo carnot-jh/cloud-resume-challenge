@@ -1,8 +1,26 @@
 (() => {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const stack = document.querySelector('.mag-photo-stack');
- stack?.addEventListener('pointermove', e => { if(reduced.matches || e.pointerType !== 'mouse') return; const r=stack.getBoundingClientRect(); stack.style.setProperty('--mx', (e.clientX-r.left)/r.width-.5); stack.style.setProperty('--my',(e.clientY-r.top)/r.height-.5); });
- stack?.addEventListener('pointerleave',()=>{stack.style.setProperty('--mx',0);stack.style.setProperty('--my',0)});
+ const stackPhotos=[...document.querySelectorAll('.mag-photo-stack .mag-photo')];
+ let centeredPhoto=null;
+ function centerPhoto(photo){
+  if(!stack || !photo)return;
+  centeredPhoto=photo;
+  photo.style.setProperty('--center-x',`${stack.clientWidth/2-photo.offsetLeft-photo.offsetWidth/2}px`);
+  photo.style.setProperty('--center-y',`${stack.clientHeight/2-photo.offsetTop-photo.offsetHeight/2}px`);
+  photo.style.setProperty('--center-scale',stack.clientWidth*.82/photo.offsetWidth);
+  stackPhotos.forEach(item=>item.classList.toggle('is-centered',item===photo));
+  stack.classList.add('has-centered-photo');
+ }
+ function resetPhotos(){centeredPhoto=null;stack.classList.remove('has-centered-photo');stackPhotos.forEach(photo=>photo.classList.remove('is-centered'));stack.style.setProperty('--mx',0);stack.style.setProperty('--my',0)}
+ stackPhotos.forEach(photo=>{
+  photo.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')centerPhoto(photo)});
+  photo.addEventListener('focus',()=>centerPhoto(photo));
+ });
+ stack?.addEventListener('pointermove', e => { if(reduced.matches || centeredPhoto || e.pointerType !== 'mouse') return; const r=stack.getBoundingClientRect(); stack.style.setProperty('--mx', (e.clientX-r.left)/r.width-.5); stack.style.setProperty('--my',(e.clientY-r.top)/r.height-.5); });
+ stack?.addEventListener('pointerleave',()=>{if(!stack.contains(document.activeElement))resetPhotos()});
+ stack?.addEventListener('focusout',e=>{if(!stack.contains(e.relatedTarget))resetPhotos()});
+ addEventListener('resize',()=>{if(centeredPhoto)centerPhoto(centeredPhoto)});
  const lightbox=document.querySelector('.mag-lightbox');
  document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{const img=lightbox.querySelector('img');img.src=button.dataset.photo;img.alt=button.querySelector('img').alt;lightbox.showModal()}));
  lightbox?.querySelector('button').addEventListener('click',()=>lightbox.close());

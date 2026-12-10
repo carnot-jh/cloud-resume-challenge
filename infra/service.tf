@@ -36,7 +36,7 @@ resource "aws_cloudfront_origin_access_control" "site" {
 resource "aws_cloudfront_function" "meetup" {
   name    = "meetup-url-rewrite"
   runtime = "cloudfront-js-2.0"
-  comment = ""
-  publish = false
+  comment = "Clean page URLs with meetup alias"
+  publish = true
   code    = file("${path.module}/meetup-url-rewrite.js")
 }

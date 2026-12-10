@@ -14,6 +14,7 @@
   const travelPhotos = [
     { src: 'assets/about-travel/seaside.png', ko: '바다를 바라보며 바위 위에 앉아 있는 모습', en: 'Sitting on coastal rocks looking out at the sea' },
     { src: 'assets/about-travel/friends.png', ko: '해변에서 함께 포즈를 취한 두 장의 단체사진', en: 'Two group photos posing together by the coast' },
+    { src: 'assets/about-travel/birthday.jpg', ko: '밤티길티 친구들과 생일을 기념하며 찍은 네 컷 사진', en: 'Four-photo collage celebrating my birthday with Bamti Guilty friends' },
     { src: 'assets/about-travel/campfire.png', ko: '모닥불 주위에 둘러앉아 불꽃놀이를 하는 모습', en: 'Gathered around a campfire holding sparklers' }
   ];
   const writingPhotos = [

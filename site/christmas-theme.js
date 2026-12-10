@@ -105,7 +105,7 @@
       if (wasEnabled) root.dataset.theme = regularTheme;
     }
     if (darkToggle) {
-      darkToggle.disabled = enabled;
+      darkToggle.disabled = false;
       darkToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
     }
     snow.hidden = !enabled;
@@ -114,14 +114,31 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
   }
-  let saved = false;
-  try { saved = localStorage.getItem('jinho-resume-christmas') === 'true'; } catch {}
+  // Start new visitors in Christmas mode; preserve an explicit opt-out.
+  let saved = true;
+  try { saved = localStorage.getItem('jinho-resume-christmas') !== 'false'; } catch {}
   applyChristmas(saved);
   button.addEventListener('click', () => {
     const enabled = root.dataset.season !== 'christmas';
     applyChristmas(enabled);
     try { localStorage.setItem('jinho-resume-christmas', String(enabled)); } catch {}
   });
+  // Switching off dark mode also leaves the seasonal night scene.
+  darkToggle?.addEventListener('click', event => {
+    if (root.dataset.season !== 'christmas') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    applyChristmas(false);
+    regularTheme = 'light';
+    root.dataset.theme = 'light';
+    darkToggle.setAttribute('aria-pressed', 'false');
+    try {
+      localStorage.setItem('jinho-resume-christmas', 'false');
+      localStorage.setItem('jinho-resume-theme', 'light');
+    } catch {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  }, { capture: true });
   document.addEventListener('visibilitychange', () => {
     snow.style.visibility = document.hidden ? 'hidden' : '';
     snow.querySelectorAll('span').forEach(flake => {

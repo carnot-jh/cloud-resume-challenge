@@ -90,7 +90,6 @@
 @media (max-width: 400px) { :root[data-season=christmas] .scroll-cue { font-size: 8px; letter-spacing: .05em; } }
 
 /* Christmas is one warm night scene, with sequenced fairy lights. */
-:root[data-season=christmas] .theme-toggle:disabled { opacity: .45; cursor: default; }
 :root[data-season=christmas][data-theme=dark] .season-lights { height: 26px; border-color: #b792524d; }
 :root[data-season=christmas][data-theme=dark] .season-lights > i { width: 7px; height: 11px; opacity: .8; background: #ffe6ac; box-shadow: 0 2px 7px #ffe1a0, 0 4px 16px #ffb756d9, 0 7px 32px #e3a45680; animation: festive-chase 5s ease-in-out var(--bulb-delay) infinite; }
 .holiday-border-lights { position: absolute; inset: 1px; }

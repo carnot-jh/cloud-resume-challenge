@@ -146,14 +146,23 @@ body { background: var(--bg); }
   .journey-list li.is-active .journey-company { translate: none; }
 }
 
-/* A two-line introduction, with separate translated text and punctuation. */
-.home-main .hero h1.hero-title { font-size: clamp(1.8rem, 11.3cqi, 4.75rem); line-height: 1.24; letter-spacing: -.06em; margin-block: 24px; white-space: normal; }
-:root .home-main .hero h1.hero-title > span.hero-line { display: block; color: var(--ink); white-space: nowrap; }
-.hero-title .hero-greeting { font-size: .9em; font-weight: 550; }
-.hero-title .hero-name { font-weight: 750; }
-:root .home-main .hero h1.hero-title .hero-period { color: var(--accent); }
+/* Self-hosted geometric heading font; highlight only the name. */
+@font-face {
+  font-family: 'SUITE Hero';
+  src: url('assets/fonts/SUITE-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+.home-main .hero h1.hero-title { font-family: 'SUITE Hero', 'Segoe UI', 'Malgun Gothic', sans-serif; font-size: clamp(1.8rem, 11.3cqi, 4.75rem); line-height: 1.23; letter-spacing: -.055em; margin-block: 24px; white-space: normal; }
+:root .home-main .hero h1.hero-title > .hero-line { display: block; color: var(--ink); white-space: nowrap; }
+.hero-title .hero-greeting { font-size: .92em; font-weight: 650; }
+.hero-title .hero-name { font-weight: 800; }
+.hero-title .hero-line > span { color: inherit; }
+.home-main .hero h1.hero-title .hero-name-highlight { color: var(--hero-name-accent, var(--accent)); }
+:root[data-season=christmas] { --hero-name-accent: #eda955; }
+.home-main .hero .hero-intro { font-family: 'SUITE Hero', 'Segoe UI', sans-serif; font-size: clamp(20px, 3.6cqi, 25px); font-weight: 550; line-height: 1.5; max-width: none; letter-spacing: -.02em; }
 @media (max-width: 760px) {
   .home-main .hero h1.hero-title { margin-block: 22px; }
+  .home-main .hero .hero-intro { font-size: clamp(17px, 4.8cqi, 21px); }
 }
-
-.hero-title .hero-line > span:not(.hero-period) { color: inherit; }

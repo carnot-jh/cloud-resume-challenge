@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>December 19 · Blog Neighbors Meetup</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #020509; color: #d5e9dc; font-family: Consolas, monospace; display: grid; place-items: center; min-height: 100svh; }
+.scene { position: relative; width: min(100%, 480px); height: 100svh; max-height: 940px; overflow: hidden; background: #050a10; box-shadow: 0 0 80px #152c3133; }
+canvas { display: block; width: 100%; height: 100%; }
+header { position: absolute; top: max(28px, env(safe-area-inset-top)); left: 24px; right: 24px; text-align: center; pointer-events: none; }
+header p { font-size: 9px; letter-spacing: .2em; color: #9aac9f; margin: 0 0 12px; }
+h1 { font-family: Arial, "Malgun Gothic", sans-serif; font-size: clamp(26px, 7vw, 34px); font-weight: 900; line-height: 1.12; letter-spacing: -.025em; margin: 0; color: #f1eadb; }
+.invitation { position: absolute; top: clamp(162px, 22%, 205px); left: 50%; transform: translateX(-50%); z-index: 1; }
+.invitation a { display: inline-block; text-decoration: none; white-space: nowrap; padding: 15px 30px; border: 2px solid #c9ae70; border-radius: 5px; color: #f4e6c2; background: #10211de6; font: 15px Consolas, 'Malgun Gothic', monospace; letter-spacing: .02em; box-shadow: 0 0 26px #d4a95526, inset 0 0 12px #bd91450d; }
+.invitation a:hover { background: #203329; box-shadow: 0 0 30px #d4a95540; }
+.invitation a:focus-visible { outline: 2px solid #fff1c7; outline-offset: 5px; }
+footer { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 9px; color: #8a9d94; }
+button { background: #0c181c; border: 1px solid #284039; color: #d5e9dc; border-radius: 20px; padding: 10px 14px; cursor: pointer; font: inherit; }
+button:focus-visible { outline: 2px solid #f0d28a; outline-offset: 4px; }
+@media (max-width: 480px) { .scene { max-height: none; } }
+</style>
+</head>
+<body>
+<main class="scene">
+<header><h1>DECEMBER 19<br>BLOG NEIGHBORS<br>MEETUP</h1></header>
+<div class="invitation"><a id="invitation-link" href="https://open.kakao.com/o/gGN6ZlYi" target="_blank" rel="noopener noreferrer">참여하기</a></div>
+<canvas aria-label="눈 덮인 숲 앞에서 아스키 크리스마스트리가 회전하고, 오로라와 별빛 아래 눈 덮인 숲과 작은 마을이 펼쳐집니다."></canvas>
+<footer><span id="status">ASCII CHRISTMAS TREE · 30 FPS</span><button type="button" id="pause" aria-pressed="false">일시 정지</button></footer>
+</main>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d', { alpha: false });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const points = [];
+const snow = [];
+let width = 0;
+let height = 0;
+let scale = 1;
+let angle = 0;
+let elapsed = 0;
+let paused = reduced;
+let previousTime = 0;
+let request = null;
+let randomSeed = 25;
+function random() {
+  randomSeed = (randomSeed * 1664525 + 1013904223) >>> 0;
+  return randomSeed / 4294967296;
+}
+function point(x, y, z, kind, glyph) {
+  points.push({ x, y, z, kind, glyph });
+}
+function radius(y) {
+  const taper = (1.55 - y) / 3;
+  return Math.max(.025, taper * (1 + .09 * Math.sin(y * 17)));
+}
+const letters = '01*+:.<>/';
+for (let i = 0; i < 6500; i++) {
+  const y = -1.45 + random() * 3;
+  const phase = random() * Math.PI * 2;
+  const r = radius(y) * (.58 + .42 * random());
+  point(Math.cos(phase) * r, y, Math.sin(phase) * r, 'leaf', letters[i % letters.length]);
+}
+// Dense lower boughs create a full skirt around the trunk.
+for (let i = 0; i < 1900; i++) {
+  const phase = random() * Math.PI * 2;
+  const u = random();
+  const y = -1.61 + u * .46;
+  const r = (1.06 - u * .18) * (.7 + random() * .3);
+  point(Math.cos(phase) * r, y, Math.sin(phase) * r, 'leaf', letters[i % letters.length]);
+}
+function bell(cx, cy, cz, size) {
+  for (let row = 0; row <= 10; row++) {
+    const u = row / 10;
+    const r = size * (.22 + .52 * u * u);
+    for (let column = 0; column < 22; column++) {
+      const phase = column / 22 * Math.PI * 2;
+      point(cx + Math.cos(phase) * r, cy - u * size,
+        cz + Math.sin(phase) * r, 'bell', row === 10 ? '=' : '*');
+    }
+  }
+  point(cx, cy - size * 1.12, cz, 'bell', 'o');
+  for (let i = 0; i < 48; i++) {
+    const phase = i / 48 * Math.PI * 2;
+    point(cx + Math.sin(phase) * size * .7,
+      cy + Math.abs(Math.sin(phase)) * size * .35,
+      cz + Math.sin(phase * 2) * size * .15, 'red', '*');
+  }
+}
+for (let i = 0; i < 5; i++) {
+  const y = -1.22 + i / 4 * 2.4;
+  const phase = i * 2.4;
+  const r = radius(y) + .08;
+  bell(Math.cos(phase) * r, y, Math.sin(phase) * r, .14 + (i % 3) * .025);
+}
+for (let i = 0; i < 280; i++) {
+  const phase = i / 279 * Math.PI * 2;
+  point(Math.cos(phase) * 1.08, -1.5 + .045 * Math.cos(phase * 9),
+    Math.sin(phase) * 1.08, 'gold', '*');
+}
+for (let i = 0; i < 720; i++) {
+  const u = i / 719;
+  const phase = u * Math.PI * 2 * 4.5;
+  const y = -1.35 + u * 2.8;
+  const r = radius(y) + .035;
+  point(Math.cos(phase) * r, y - .05 * Math.abs(Math.sin(phase * 2)), Math.sin(phase) * r, 'gold', i % 3 ? ':' : '*');
+}
+for (let ornament = 0; ornament < 38; ornament++) {
+  const y = -1.32 + random() * 2.6;
+  const phase = random() * Math.PI * 2;
+  const r = radius(y) + .025;
+  const x = Math.cos(phase) * r;
+  const z = Math.sin(phase) * r;
+  for (let i = 0; i < 16; i++) {
+    const a = random() * Math.PI * 2;
+    const b = random() * Math.PI;
+    point(x + .055 * Math.cos(a) * Math.sin(b), y + .055 * Math.cos(b), z + .055 * Math.sin(a) * Math.sin(b), 'red', '*');
+  }
+}
+for (let i = 0; i < 85; i++) {
+  point((random() - .5) * .13, -1.72 + random() * .28, (random() - .5) * .13, 'trunk', ':');
+}
+// Gift boxes and ribbons share the tree's rotating coordinates.
+function gift(cx, cz, size, boxColor) {
+  const bottom = -1.77;
+  const top = bottom + size * .8;
+  const steps = 10;
+  for (let row = 0; row <= steps; row++) {
+    for (let column = 0; column <= steps; column++) {
+      const u = (column / steps - .5) * size;
+      const v = bottom + row / steps * (top - bottom);
+      const ribbon = Math.abs(u) < size * .09;
+      const kind = ribbon ? 'gold' : boxColor;
+      point(cx + u, v, cz - size / 2, kind, ribbon ? '+' : ':');
+      point(cx + u, v, cz + size / 2, kind, ribbon ? '+' : ':');
+      point(cx - size / 2, v, cz + u, kind, ribbon ? '+' : ':');
+      point(cx + size / 2, v, cz + u, kind, ribbon ? '+' : ':');
+      const z = (row / steps - .5) * size;
+      const lidRibbon = ribbon || Math.abs(z) < size * .09;
+      point(cx + u, top, cz + z, lidRibbon ? 'gold' : boxColor, lidRibbon ? '+' : '.');
+    }
+  }
+  for (let i = 0; i < 65; i++) {
+    const phase = i / 64 * Math.PI * 2;
+    point(cx + Math.sin(phase) * size * .24,
+      top + Math.abs(Math.sin(phase)) * size * .22,
+      cz + Math.sin(phase * 2) * size * .12, 'gold', '*');
+  }
+}
+gift(-.88, .6, .4, 'red');
+gift(.66, .8, .48, 'blue');
+gift(-.3, 1.13, .33, 'gold');
+gift(.98, -.15, .3, 'red');
+gift(-.75, -.7, .35, 'blue');
+for (let i = 0; i < 650; i++) {
+  const phase = random() * Math.PI * 2;
+  const r = Math.sqrt(random()) * 1.48;
+  point(Math.cos(phase) * r, -1.79 + random() * .025, Math.sin(phase) * r, 'snow', '.');
+}
+for (let i = 0; i < 240; i++) {
+  const phase = i / 240 * Math.PI * 2;
+  point(Math.cos(phase) * 1.52, -1.8, Math.sin(phase) * 1.52, 'snow', i % 5 ? '.' : '*');
+}
+for (let i = 0; i < 950; i++) {
+  const phase = random() * Math.PI * 2;
+  const r = Math.sqrt(random()) * 1.7;
+  point(Math.cos(phase) * r, -1.78, Math.sin(phase) * r, 'floor', '.');
+}
+for (let i = 0; i < 440; i++) {
+  const depth = random();
+  snow.push({ x: random(), y: random(), speed: .018 + depth * .075, size: .6 + depth * 2.2, depth });
+}
+for (let i = 0; i < 150; i++) {
+  const y = -1.4 + random() * 2.85;
+  const phase = random() * Math.PI * 2;
+  const r = radius(y) + .045;
+  point(Math.cos(phase) * r, y, Math.sin(phase) * r,
+    i % 3 === 0 ? 'ice' : 'light', i % 11 === 0 ? '✦' : '*');
+}
+const stars = Array.from({ length: 110 }, () => ({
+  x: random(), y: random() * .61, phase: random() * Math.PI * 2,
+  size: 6 + random() * 6
+}));
+function drawStarlight() {
+  ctx.textAlign = 'center';
+  for (const star of stars) {
+    ctx.globalAlpha = .3 + .65 * (.5 + .5 * Math.sin(elapsed * .85 + star.phase));
+    ctx.fillStyle = star.phase > 3 ? '#f6dca4' : '#b2dce7';
+    ctx.font = `${star.size}px Consolas, monospace`;
+    ctx.fillText(star.size > 10 ? '+' : '.', star.x * width, star.y * height);
+  }
+  ctx.globalAlpha = 1;
+  // A slow trail of ASCII sparks crosses the distant sky occasionally.
+  const progress = (elapsed % 17) / 3;
+  if (progress < 1) {
+    for (let i = 0; i < 24; i++) {
+      const u = progress - i * .007;
+      if (u < 0) continue;
+      ctx.globalAlpha = (1 - i / 24) * Math.sin(progress * Math.PI);
+      ctx.fillStyle = '#d6eced';
+      ctx.font = '9px Consolas, monospace';
+      ctx.fillText(i === 0 ? '+' : '.', width * (.12 + u * .55), height * (.12 + u * .18));
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+// Branch skeletons and needle sprays replace the repeated cone tiers.
+function paintForestFir(bg, centerX, baseY, tall, rotation, distant) {
+  const samples = [];
+  const widthFactor = .65 + random() * .65;
+  const lean = (random() - .5) * .14;
+  const branchLevels = distant ? 13 : 23;
+  const branchAngle = random() * Math.PI * 2;
+  function add(x, y, z, kind, light, glyph) {
+    samples.push({x, y, z, kind, light, glyph});
+  }
+  for (let level = 0; level < branchLevels; level++) {
+    const fraction = level / branchLevels;
+    const y = .08 + fraction * .88 + (random() - .5) * .025;
+    const extent = .34 * widthFactor * Math.pow(1 - fraction, .78);
+    const branches = 5 + Math.floor(random() * 4);
+    for (let branch = 0; branch < branches; branch++) {
+      const phase = branch / branches * Math.PI * 2 + branchAngle + level * 1.7;
+      const length = extent * (.6 + random() * .55);
+      const snowy = random() > .38;
+      const lit = random() > .35;
+      const steps = distant ? 9 : 17;
+      for (let step = 1; step <= steps; step++) {
+        const u = step / steps;
+        const r = length * u;
+        const sag = -.085 * u * u + .055 * Math.pow(u, 5);
+        const x = Math.cos(phase) * r + y * lean;
+        const z = Math.sin(phase) * r;
+        const branchY = y + sag * (1 - fraction);
+        const light = .3 + .6 * Math.max(0, Math.sin(phase) * .7 - Math.cos(phase) * .4);
+        add(x,branchY,z,'leaf',light,'+');
+        const needles = distant ? 2 : 5;
+        for (let needle = 0; needle < needles; needle++) {
+          const spread = length * .13 * (1 - u * .65);
+          const side = needle % 2 ? -1 : 1;
+          const offset = (needle + 1) / needles * spread * side;
+          add(x - Math.sin(phase) * offset,
+            branchY + .01 + Math.abs(offset) * .2,
+            z + Math.cos(phase) * offset, 'leaf', light, ':');
+          if(snowy && needle % 3 === 0) {
+            add(x - Math.sin(phase) * offset,branchY + .018,
+              z + Math.cos(phase) * offset,'snow',light,'=');
+          }
+        }
+        if(lit && step % 4 === 0) {
+          add(x,branchY+.012,z+.002,'bulb',1,step%8?'*':'+');
+        }
+      }
+      // Silver branch tips and gold hanging ornaments break up the outline.
+      if(random()>.48) {
+        const r=length*.84;
+        add(Math.cos(phase)*r+y*lean,y-.04,
+          Math.sin(phase)*r,'gold',.8,'o');
+      }
+    }
+  }
+  for(let i=0;i<36;i++)add(lean*i/36,i/36,0,'trunk',.3,':');
+  // Fine asymmetric strings of gold lights wrapping around each tree.
+  for(let i=0;i<(distant?80:200);i++) {
+    const u=i/(distant?80:200);
+    const phase=u*Math.PI*2*(3.2+widthFactor)+rotation;
+    const r=.3*widthFactor*Math.pow(1-u,.78);
+    add(Math.cos(phase)*r+u*lean,.1+u*.85-.02*Math.sin(phase*3),
+      Math.sin(phase)*r,'bulb',1,i%5?'.':'*');
+  }
+  samples.sort((a,b)=>a.z-b.z);
+  const fontSize=distant?6:7;
+  bg.font=`${fontSize}px Consolas, monospace`;
+  for(const p of samples) {
+    const x=centerX+p.x*tall;
+    const y=baseY-(p.y-p.z*.24)*tall;
+    const base=p.kind==='snow'?[194,209,214]:p.kind==='gold'?[214,164,71]
+      :p.kind==='bulb'?[255,212,126]:p.kind==='trunk'?[75,66,51]:[46,113,88];
+    const brightness=p.kind==='bulb'?1:(.35+p.light*.65)*(distant?.8:1);
+    bg.fillStyle=`rgb(${base.map(c=>Math.round(c*brightness)).join(',')})`;
+    bg.fillText(p.glyph,x,y);
+    if(p.kind==='bulb'&&p.z>0)forestLights.push({x,y,phase:random()*6.28});
+  }
+}
+let forestLights=[];
+function drawForestLights() {
+  ctx.font='8px Consolas, monospace';
+  ctx.textAlign='center';
+  for(let i=0;i<forestLights.length;i+=3) {
+    const bulb=forestLights[i];
+    ctx.globalAlpha=.15+.65*(.5+.5*Math.sin(elapsed*.9+bulb.phase));
+    ctx.fillStyle=i%4?'#ffe2a2':'#e2f1e8';
+    ctx.fillText(i%5?'+':'*',bulb.x,bulb.y);
+  }
+  ctx.globalAlpha=1;
+}
+const backdrop = document.createElement('canvas');
+function buildBackdrop() {
+  forestLights=[];
+  backdrop.width = width;
+  backdrop.height = height;
+  const bg = backdrop.getContext('2d');
+  const sky = bg.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#040b19'); sky.addColorStop(.6, '#142332'); sky.addColorStop(1, '#0b151e');
+  bg.fillStyle = sky; bg.fillRect(0, 0, width, height);
+  bg.font = '9px Consolas, monospace';
+  for (let i = 0; i < 550; i++) {
+    bg.fillStyle = i % 9 ? '#738d9b' : '#dce8db';
+    bg.fillText(i % 9 ? '.' : '+', random() * width, random() * height * .55);
+  }
+  const moonRadius = Math.min(width * .055, height * .075);
+  const moonX = width * .82, moonY = height * .17;
+  bg.font = '8px Consolas, monospace';
+  for (let y = -moonRadius; y <= moonRadius; y += 7) {
+    for (let x = -moonRadius; x <= moonRadius; x += 5) {
+      const distance = Math.hypot(x, y);
+      const cutout = Math.hypot(x - moonRadius * .44, y - moonRadius * .12);
+      if (distance > moonRadius || cutout < moonRadius * .88) continue;
+      bg.fillStyle = distance > moonRadius * .85 ? '#a0b5c5' : '#f3e4b6';
+      bg.fillText(distance > moonRadius * .85 ? ':' : '#', moonX + x, moonY + y);
+    }
+  }
+  bg.font = '8px Consolas, monospace';
+  for (let band = 0; band < 4; band++) {
+    for (let x = 0; x < width; x += 8) {
+      const wave = Math.sin(x / width * 8 + band * 1.5);
+      const top = height * (.09 + band * .045) + wave * height * .045;
+      const length = height * (.07 + .055 * (1 + Math.sin(x / width * 14)));
+      for (let y = 0; y < length; y += 8) {
+        bg.globalAlpha = .12 + .28 * (1 - y / length);
+        bg.fillStyle = ['#57e3b5', '#60bddb', '#9c8be3', '#c78fa8'][band];
+        bg.fillText(y % 16 ? ':' : '|', x, top + y);
+      }
+    }
+  }
+  bg.globalAlpha = 1;
+  bg.font = '8px Consolas, monospace';
+  for (let layer = 0; layer < 3; layer++) {
+    for (let x = 0; x < width; x += 6) {
+      const ridge = height * (.56 + layer * .065) + Math.sin(x / width * 8 + layer * 2) * height * .045;
+      for (let y = ridge; y < height; y += 8) {
+        const edge = y - ridge < 9;
+        bg.fillStyle = edge ? ['#526b83','#6b8798','#7897a1'][layer] : ['#172b42','#1c3449','#203a49'][layer];
+        bg.fillText(edge ? ':' : '.', x, y);
+      }
+    }
+  }
+  for (let x = 0; x < width; x += 7) {
+    const ridge = height * .68 + Math.sin(x / width * 9) * height * .035;
+    for (let y = ridge; y < height; y += 9) {
+      const fade = (y - ridge) / height;
+      bg.fillStyle = fade < .018 ? '#637b8c' : '#253d50';
+      bg.fillText('.', x, y);
+    }
+  }
+  // The back row is smaller and dimmer than the near row.
+  for (let row = 0; row < 2; row++) {
+    for (let tree = 0; tree < 22; tree++) {
+      const x = (tree + (random() - .5) * .9 + row * .45) / 21 * width;
+      const base = height * (.665 + row * .055) + Math.sin(tree * .7) * height * .014 + random() * height * .018;
+      const tall = height * (.035 + row * .025 + random() * .075);
+      paintForestFir(bg, x, base, tall, tree * 1.7, true);
+    }
+  }
+  for (let i = 0; i < 11; i++) {
+    const x = (i + .4) / 11 * width;
+    const base = height * .73 + Math.sin(i * 2) * height * .02;
+    const houseWidth = Math.max(20, width * .035);
+    for (let row = 0; row < 6; row++) {
+      for (let col = -4; col <= 4; col++) {
+        const roof = row < 2;
+        if (roof && Math.abs(col) > row + 1) continue;
+        bg.fillStyle = roof ? '#a4b6bf' : '#3a5663';
+        bg.fillText(roof ? '=' : ':', x + col * houseWidth / 8, base + row * 6);
+      }
+    }
+    bg.fillStyle = '#edba6e';
+    bg.fillText('##', x - 8, base + 20);
+    bg.fillText('#', x + 8, base + 20);
+  }
+  for (let side = 0; side < 2; side++) {
+    for (let tree = 3; tree >= 0; tree--) {
+      const offset = tree * .065 + (random() - .5) * .025;
+      const x = side === 0 ? width * (-.02 + offset) : width * (1.02 - offset);
+      const tall = height * (.23 - tree * .025 + random() * .09);
+      const base = height * (.95 - tree * .035 + random() * .025);
+      paintForestFir(bg, x, base, tall, side + tree * .8, false);
+
+    }
+  }
+}
+function drawSnow(front, dt) {
+  for (const flake of snow) {
+    if ((flake.depth > .72) !== front) continue;
+    flake.y = (flake.y + flake.speed * dt) % 1;
+    const drift = Math.sin(elapsed * .6 + flake.y * 5) * .012 * flake.depth;
+    const x = ((flake.x + drift + 1) % 1) * width;
+    ctx.fillStyle = front ? '#d9e8edb3' : '#9ebec77a';
+    ctx.beginPath();
+    ctx.arc(x, flake.y * height, flake.size / 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+function resize() {
+  const bounds = canvas.getBoundingClientRect();
+  width = bounds.width;
+  height = bounds.height;
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  scale = Math.max(1, Math.min(width / 3.3, (height - 220) / 4.1));
+  buildBackdrop();
+  render(0);
+}
+function project(x, y, z) {
+  const cos = Math.cos(angle), sin = Math.sin(angle);
+  const rx = x * cos + z * sin;
+  const rz = z * cos - x * sin;
+  const tilt = .12;
+  return { x: rx, y: y * Math.cos(tilt) + rz * Math.sin(tilt), z: rz * Math.cos(tilt) - y * Math.sin(tilt) };
+}
+function render(dt) {
+  ctx.drawImage(backdrop, 0, 0, width, height);
+  drawForestLights();
+  drawStarlight();
+  drawSnow(false, dt);
+  const projected = points.map(p => ({ ...p, ...project(p.x, p.y, p.z) }));
+  projected.sort((a, b) => a.z - b.z);
+  ctx.font = `${Math.max(7, Math.min(11, scale * .068))}px Consolas, monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const colors = { leaf: [83, 199, 123], gold: [255, 205, 88], red: [238, 64, 81], trunk: [149, 101, 50], floor: [93, 114, 117], blue: [95, 155, 238], snow: [195, 217, 227], bell: [255, 224, 108], ice: [147, 215, 255], light: [255, 238, 164] };
+  for (const p of projected) {
+    const perspective = 5 / (5 - p.z);
+    const x = width / 2 + p.x * scale * perspective;
+    const y = height * .61 - p.y * scale * perspective;
+    const light = p.kind === 'floor' ? .28 : .5 + .5 * Math.max(0, Math.min(1, (p.z + 1.1) / 2.2));
+    const color = colors[p.kind];
+    const sparkle = p.kind === 'light' || p.kind === 'ice'
+      ? .65 + .35 * Math.sin(elapsed * 2 + p.x * 11 + p.y * 6) : light;
+    ctx.fillStyle = `rgb(${color.map(c => Math.round(c * sparkle)).join(',')})`;
+    ctx.fillText(p.glyph, x, y);
+  }
+  const top = project(0, 1.69, 0);
+  const starX = width / 2;
+  const starY = height * .61 - top.y * scale;
+  ctx.fillStyle = '#ffe393';
+  ctx.font = `${Math.max(22, scale * .28)}px serif`;
+  ctx.fillText('★', starX, starY);
+  drawSnow(true, dt);
+}
+function animate(time) {
+  request = null;
+  if (paused || document.hidden) return;
+  const dt = Math.min((time - previousTime) / 1000 || 0, .06);
+  if (time - previousTime >= 1000 / 30) {
+    previousTime = time;
+    angle += dt * .24;
+    elapsed += dt;
+    render(dt);
+  }
+  request = requestAnimationFrame(animate);
+}
+function resume() {
+  previousTime = performance.now();
+  if (request === null && !paused && !document.hidden) request = requestAnimationFrame(animate);
+}
+const button = document.getElementById('pause');
+function syncButton() {
+  button.textContent = paused ? '회전 시작' : '일시 정지';
+  button.setAttribute('aria-pressed', String(paused));
+}
+button.addEventListener('click', () => {
+  paused = !paused;
+  syncButton();
+  resume();
+});
+document.addEventListener('visibilitychange', resume);
+addEventListener('resize', resize);
+resize();
+syncButton();
+resume();
+</script>
+</body>
+</html>

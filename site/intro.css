@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{margin:0;background:#020714;color:#edf7ff;font-family:Arial,"Malgun Gothic",sans-serif;min-height:100svh;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}canvas,.aura,.grid{position:fixed;inset:0;pointer-events:none}canvas{z-index:3}.aura{background:radial-gradient(ellipse at 50% 65%,#0645c44d,transparent 65%)}.grid{opacity:.15;background-image:linear-gradient(#3376ab33 1px,transparent 1px),linear-gradient(90deg,#3376ab33 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(transparent,#000)}header,footer{position:relative;z-index:5;display:flex;justify-content:space-between;padding:30px 5vw;font-size:12px;letter-spacing:2px}header{align-items:center}header>a{font-size:18px;font-weight:800}header span,footer{color:#7a9dbd}header>div{display:flex;gap:24px;align-items:center}#sound{background:none;border:0;font-size:11px}main{position:relative;z-index:2;max-width:1100px;margin:5vh auto;padding:0 6vw}.eyebrow{font-size:11px;letter-spacing:5px;color:#65cfff;margin-bottom:25px}h1{margin:0;font-size:clamp(58px,11.5vw,158px);line-height:.91;font-weight:900;letter-spacing:-.065em;font-style:italic}.line{display:block;position:relative;opacity:0;width:fit-content}.right{margin-left:24%;color:#3d9bff}.last{color:#fff}.line.land{animation:slide .72s cubic-bezier(.16,.7,.24,1) both}.line.left{--from:-105vw}.line.right{--from:105vw}.line.impact{text-shadow:0 0 24px #1f83ff,0 0 70px #006aff}.line.impact:after{content:attr(data-text);position:absolute;inset:0;color:#86f8ff;animation:glitch .32s steps(2) 2;clip-path:inset(35% 0 30%)}.entry{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s;margin-top:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}.entry.show{opacity:1;transform:none}.entry p{font-size:12px;letter-spacing:3px;color:#9cb7d3}.enter{border:1px solid #51a5ff;padding:19px 28px;font-size:15px;min-width:190px;display:flex;justify-content:space-between;box-shadow:0 0 30px #006aff44;background:#093f7d44}.enter:hover{background:#1767b8;box-shadow:0 0 50px #168bff88}.gate{position:fixed;z-index:6;inset:0;background:#020714eb;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:25px;transition:opacity .4s}.gate p{font-size:11px;letter-spacing:4px;color:#68bfff}.gate button{padding:22px 40px;background:#084bb8;border:1px solid #64c6ff;box-shadow:0 0 80px #007aff66;font-size:20px}.gate small{color:#91a4bb;font-size:12px}.gate.gone{opacity:0;pointer-events:none}footer{margin-top:30px;font-size:9px}body.leaving{opacity:0;transition:opacity .5s}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:6px}@keyframes slide{from{opacity:0;transform:translateX(var(--from)) skewX(-12deg)}to{opacity:1;transform:none}}@keyframes glitch{0%,100%{transform:translateX(0)}25%{transform:translate(10px,-3px)}75%{transform:translate(-8px,2px)}}@media(max-width:600px){main{margin:12vh auto 5vh}h1{font-size:17vw}.eyebrow{letter-spacing:2px;font-size:9px}.entry{align-items:flex-start;flex-direction:column}.entry p{font-size:10px}.gate small{font-size:10px}header{padding:25px 6vw}header>div{gap:15px}}@media(prefers-reduced-motion:reduce){.line.land{animation:none;opacity:1}.line.impact:after{display:none}.entry,.gate{transition:none}canvas{display:none}}
+
+/* Prominent name in the intro header. */
+header > a { font-size: clamp(28px, 4vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+@media (max-width: 480px) { header { flex-wrap: wrap; gap: 20px; } header > a { font-size: 32px; } }
+
+/* Two-line title above the animated statement. */
+header { justify-content: flex-end; }
+.intro-heading { margin-bottom: 28px; }
+.intro-heading .eyebrow { margin: 0 0 10px; }
+.intro-name { margin: 0; font-size: clamp(28px, 4vw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -.04em; }
+
+.intro-name { font-size: clamp(44px, 8vw, 96px); }
+
+/* Blue energy, impact shockwaves and persistent ember atmosphere. */
+.aura { background: radial-gradient(ellipse at 25% 65%, #005fff55, transparent 55%),radial-gradient(ellipse at 80% 30%,#1647ff33,transparent 55%); }
+.impact-beam { position:fixed;left:0;width:100%;height:2px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent,#167aff,#c1ffff,#167aff,transparent);box-shadow:0 0 24px 5px #138aff;animation:beam-strike .8s ease-out both; }
+@keyframes beam-strike { 0%{transform:scaleX(.1);opacity:0}15%{transform:scaleX(1);opacity:.9}100%{transform:scaleX(1.15);opacity:0} }
+@keyframes energy-drift { from{transform:translate(-3%,2%) scale(1)}to{transform:translate(3%,-2%) scale(1.12)} }
+@keyframes name-shimmer { from{background-position:200% 0}to{background-position:-200% 0} }
+@media(prefers-reduced-motion:no-preference){
+ .playing .aura{animation:energy-drift 7s ease-in-out infinite alternate}
+ .playing .intro-name{background:linear-gradient(110deg,#fff 25%,#71d6ff 45%,#fff 55%,#fff 75%);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:name-shimmer 6s linear infinite}
+ .line.impact{text-shadow:0 0 12px #b4faff,0 0 40px #168aff,0 0 90px #004cff}
+ .playing .enter{box-shadow:0 0 25px #007aff66,inset 0 0 25px #007aff22}
+}
+
+/* Keep large background layers static; movement comes from lightweight sprites. */
+.playing .aura, .playing .intro-name { animation: none; }
+.line.land { will-change: transform, opacity; }

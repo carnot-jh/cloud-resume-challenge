@@ -1,0 +1,115 @@
+/* Optional Christmas skin; regular light/dark themes remain independent. */
+.header-controls .christmas-toggle { display: inline-flex; justify-content: center; align-items: center; width: 32px; height: 32px; padding: 5px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 50%; transition: color 200ms, background-color 200ms, border-color 200ms; }
+.header-controls .christmas-toggle:hover { color: #287453; background: #eaf4ec; border-color: #9bbfa9; }
+.header-controls .christmas-toggle[aria-pressed=true] { color: var(--accent); background: var(--panel); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 9%,transparent); }
+:root[data-season=christmas][data-theme=light] { --bg: #f8fbf9; --panel: #edf4ef; --ink: #233e35; --muted: #5f756b; --accent: #2c7557; --line: #d9e5dd; --fx-blue: #3a8060; --fx-violet: #c3a16b; --fx-cyan: #a44f46; }
+:root[data-season=christmas][data-theme=dark] { --bg: #101c25; --panel: #1c2d32; --ink: #fff1d9; --muted: #c6bdac; --accent: #efbd79; --line: #354748; --fx-blue: #e3a352; --fx-violet: #b97838; --fx-cyan: #78a38c; }
+:root[data-season=christmas] body { background: radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--panel) 80%, transparent), transparent 60%), var(--bg); }
+:root[data-season=christmas] .site-header { border-bottom: 1px solid var(--line); }
+:root[data-season=christmas] .home-main .hero { background: linear-gradient(120deg, #f4f9f4 15%, #edf5ef 65%, #e6efe6); border-color: #cddfcf; }
+:root[data-season=christmas] .hero-atmosphere::before { background: radial-gradient(circle, #b1d0b36b, #e9e7cf30 50%, transparent 70%); opacity: 1; }
+:root[data-season=christmas] .hero-atmosphere::after { background: radial-gradient(circle, #e2cf9c50, transparent 65%); opacity: 1; }
+:root[data-season=christmas] .hero-grid { opacity: .3; }
+:root[data-season=christmas] .hero .portrait::before { background: linear-gradient(140deg, #9dc4a4, #a8bfb1 50%, #dcc58f); box-shadow: 0 20px 55px #315e3524; }
+:root[data-season=christmas] .hero .button { background: linear-gradient(120deg, #2c7053, #42694b); box-shadow: 0 7px 22px #24553e29; }
+:root[data-season=christmas] .hero .button:hover { background: linear-gradient(120deg, #21533e, #35583d); }
+:root[data-season=christmas] .hero h1 > span { color: #b45c4a; }
+:root[data-season=christmas] .portrait-label { border-color: var(--line); }
+:root[data-season=christmas] .portrait-label::before { background: var(--accent); }
+:root[data-season=christmas] .portrait-label.analysis::before { background: #b47745; }
+:root[data-season=christmas] .project-grid > .project-card { background: linear-gradient(145deg, var(--bg), var(--panel)); }
+:root[data-season=christmas] .reading-progress { background: linear-gradient(90deg, #3f7b5c, #bd995c, #b55d4f); }
+:root[data-season=christmas] .case-diagram a { border-color: var(--line); }
+:root[data-season=christmas][data-theme=dark] body { background: radial-gradient(ellipse 800px 480px at 85% 5%, #9b592814, transparent 80%), var(--bg); }
+:root[data-season=christmas][data-theme=dark] .home-main .hero { background: radial-gradient(ellipse at 90% 12%, #a2643338, transparent 60%), linear-gradient(135deg, #152930, #1c2b2e); border-color: #71583a99; box-shadow: 0 12px 70px #cc893809, inset 0 1px 0 #e6bc6d18; }
+:root[data-season=christmas][data-theme=dark] .hero-atmosphere::before { background: radial-gradient(circle, #ffb35c55, #a66a3420 48%, transparent 70%); opacity: 1; }
+:root[data-season=christmas][data-theme=dark] .hero-atmosphere::after { background: radial-gradient(circle, #557b5b33, transparent 65%); opacity: 1; }
+:root[data-season=christmas][data-theme=dark] .hero .portrait::before { background: linear-gradient(140deg, #a5753e, #dbad69 45%, #51715d); border-color: #d9ad6770; box-shadow: 0 14px 65px #edb05a28; }
+:root[data-season=christmas][data-theme=dark] .hero .portrait img { border-color: #24382f; }
+:root[data-season=christmas][data-theme=dark] .hero .button { background: linear-gradient(120deg, #d3a15d, #b97d40); color: #172620; box-shadow: 0 8px 25px #d79a4429; }
+:root[data-season=christmas][data-theme=dark] .hero .button:hover { background: linear-gradient(120deg, #e0b477, #c58b4e); }
+:root[data-season=christmas][data-theme=dark] .hero h1 > span { color: #edbd79; }
+:root[data-season=christmas][data-theme=dark] .portrait-label { background: #20332e; border-color: #76603e; box-shadow: 0 8px 30px #d494361b; }
+:root[data-season=christmas][data-theme=dark] .project-grid > .project-card { background: linear-gradient(145deg, #14262b, #1d302f); border-color: #65523880; }
+:root[data-season=christmas][data-theme=dark] .project-card:hover { box-shadow: 0 12px 35px #db9e3b18; }
+:root[data-season=christmas][data-theme=dark] .project-card::before { box-shadow: 0 0 14px #efb96a60; }
+:root[data-season=christmas][data-theme=dark] .hero .eyebrow { background: #142820c9; border-color: #8b6f484d; }
+:root[data-season=christmas][data-theme=dark] .journey-list.is-interactive::after { box-shadow: 0 0 0 4px #e0b16c1f, 0 0 18px #edb86b50; }
+.season-snow { position: fixed; inset: 0; z-index: 16; pointer-events: none; overflow: hidden; contain: strict; }
+.season-snow[hidden], .season-lights[hidden] { display: none; }
+.season-snow > span { position: absolute; left: var(--snow-x); top: -30px; width: var(--snow-size); height: var(--snow-size); border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #405f642b; opacity: var(--snow-opacity); animation: christmas-snow var(--snow-duration) linear var(--snow-delay) infinite; }
+.season-snow > span.crystal { width: auto; height: auto; color: #fff; font: 14px/1 Georgia, serif; background: none; box-shadow: none; text-shadow: 0 1px 3px #506b7750; }
+:root[data-theme=dark] .season-snow > span { background: #f6eddb; box-shadow: 0 0 4px #f5d9ac30; }
+:root[data-theme=dark] .season-snow > span.crystal { color: #f4e5ce; background: none; box-shadow: none; }
+.season-lights { position: absolute; top: calc(100% - 3px); left: 0; right: 0; height: 18px; pointer-events: none; display: flex; align-items: flex-start; justify-content: space-around; border-top: 1px solid #52735155; }
+.season-lights > i { display: block; position: relative; width: 5px; height: 8px; margin-top: 4px; border-radius: 40% 40% 50% 50%; background: var(--bulb-color); box-shadow: 0 2px 7px var(--bulb-color); opacity: .65; animation: christmas-light 4s ease-in-out var(--bulb-delay) infinite alternate; }
+.season-lights > i::before { content: ''; position: absolute; top: -5px; left: 2px; height: 5px; width: 1px; background: #6b806666; }
+:root[data-theme=dark] .season-lights > i { width: 6px; height: 9px; background: #efb56b; box-shadow: 0 2px 10px #f0a44d, 0 4px 22px #e3a45680; }
+@keyframes christmas-snow { from { transform: translate3d(0,-25px,0) rotate(0deg); } to { transform: translate3d(var(--snow-drift),calc(100svh + 65px),0) rotate(120deg); } }
+@keyframes christmas-light { from { opacity: .45; } to { opacity: .9; } }
+@media (max-width: 760px) {
+  .header-controls:not([hidden]) { gap: 7px; }
+  .header-controls .christmas-toggle { width: 30px; height: 30px; }
+  .season-snow > span:nth-child(n+55) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-snow { display: none; }
+  .season-lights > i { animation: none; opacity: .7; }
+  .header-controls .christmas-toggle { transition: none; }
+}
+@media print { .season-snow, .season-lights { display: none; } }
+
+/* Festive details appear only while the Christmas toggle is enabled. */
+.holiday-decor { display: none; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; overflow: hidden; }
+:root[data-season=christmas] .holiday-decor { display: block; }
+.holiday-branch { position: absolute; top: -3px; right: 12px; width: 220px; height: 110px; opacity: .92; }
+.holiday-greeting { position: absolute; bottom: 18px; right: 28px; font: italic 19px/1.2 Georgia, serif; letter-spacing: .03em; color: #977342; }
+.holiday-sparkle { position: absolute; left: var(--star-x); top: var(--star-y); font-size: 14px; color: #be995d; opacity: .35; animation: holiday-twinkle 5s ease-in-out var(--star-delay) infinite; }
+:root[data-season=christmas] .home-main .hero { box-shadow: inset 0 2px 0 #fff, 0 10px 40px #31553c08; }
+:root[data-season=christmas] .season-lights { height: 22px; border-top: 2px solid #54705655; }
+:root[data-season=christmas] .season-lights > i { width: 6px; height: 9px; box-shadow: 0 3px 9px var(--bulb-color); }
+:root[data-season=christmas][data-theme=dark] .home-main .hero { box-shadow: inset 0 1px 0 #ebbd6d55, 0 0 35px #db9b3312, 0 18px 70px #0002; }
+:root[data-season=christmas][data-theme=dark] .holiday-greeting { color: #e4b66f; text-shadow: 0 0 14px #e4ad5d4d; }
+:root[data-season=christmas][data-theme=dark] .holiday-sparkle { color: #f4d494; text-shadow: 0 0 10px #f0be6a60; }
+:root[data-season=christmas][data-theme=dark] .holiday-branch { opacity: 1; filter: drop-shadow(0 3px 9px #dcab4318); }
+:root[data-season=christmas][data-theme=dark] .season-lights > i { background: #ffce89; box-shadow: 0 2px 12px #ffb64d, 0 5px 28px #e3a456a0; }
+:root[data-season=christmas][data-theme=dark] .hero-atmosphere::before { background: radial-gradient(circle, #ffb35c66, #a66a3425 48%, transparent 70%); }
+@keyframes holiday-twinkle { 0%,100% { opacity: .18; scale: .7; } 50% { opacity: .65; scale: 1; } }
+@keyframes bauble-sway { 0%,100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-bauble { transform-box: fill-box; transform-origin: top center; animation: bauble-sway 6s ease-in-out infinite; }
+  .bauble-gold { animation-delay: -3s; }
+}
+@media (max-width: 760px) {
+  .holiday-branch { top: -5px; right: 4px; width: 130px; height: 65px; }
+  .holiday-greeting { font-size: 15px; right: 20px; bottom: 18px; }
+  .holiday-sparkle { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .holiday-sparkle { animation: none; opacity: .35; } }
+
+@media (max-width: 400px) { :root[data-season=christmas] .scroll-cue { font-size: 8px; letter-spacing: .05em; } }
+
+/* Christmas is one warm night scene, with sequenced fairy lights. */
+:root[data-season=christmas] .theme-toggle:disabled { opacity: .45; cursor: default; }
+:root[data-season=christmas][data-theme=dark] .season-lights { height: 26px; border-color: #b792524d; }
+:root[data-season=christmas][data-theme=dark] .season-lights > i { width: 7px; height: 11px; opacity: .8; background: #ffe6ac; box-shadow: 0 2px 7px #ffe1a0, 0 4px 16px #ffb756d9, 0 7px 32px #e3a45680; animation: festive-chase 5s ease-in-out var(--bulb-delay) infinite; }
+.holiday-border-lights { position: absolute; inset: 1px; }
+.holiday-border-lights i, .holiday-photo-lights i { position: absolute; left: var(--light-x); top: var(--light-y); width: 4px; height: 4px; border-radius: 50%; background: #ffe9bb; box-shadow: 0 0 5px #ffe5a2, 0 0 12px #eba746cc, 0 0 20px #d28e393d; animation: festive-chase 5s ease-in-out var(--light-delay) infinite; }
+.holiday-photo-lights { display: none; position: absolute; inset: 2px 3px 35px; pointer-events: none; z-index: 3; }
+:root[data-season=christmas] .holiday-photo-lights { display: block; }
+.holiday-photo-lights i { width: 4px; height: 4px; animation-duration: 4s; }
+:root[data-season=christmas][data-theme=dark] .home-main .hero { border-color: #ae874ea3; box-shadow: inset 0 0 25px #e4ad4a0a, inset 0 1px 0 #f6d08d66, 0 0 50px #db9b3318, 0 20px 70px #0003; }
+:root[data-season=christmas][data-theme=dark] .hero .portrait::before { box-shadow: 0 0 24px #edb05a35, 0 16px 65px #edb05a30; }
+:root[data-season=christmas] .holiday-greeting { text-shadow: 0 0 10px #e4ad5d5c, 0 0 25px #e4ad5d28; }
+:root[data-season=christmas] .holiday-sparkle { font-size: 16px; animation-name: festive-star; }
+:root[data-season=christmas] .holiday-bauble { animation-name: festive-bauble; animation-duration: 7s; }
+@keyframes festive-chase { 0%,100% { opacity: .38; } 30% { opacity: .65; } 55% { opacity: 1; } 75% { opacity: .8; } }
+@keyframes festive-star { 0%,100% { opacity: .15; scale: .6; rotate: -8deg; } 50% { opacity: .85; scale: 1.15; rotate: 10deg; } }
+@keyframes festive-bauble { 0%,100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@media (max-width:760px) {
+  .holiday-border-lights i { width: 3px; height: 3px; }
+  :root[data-season=christmas] .holiday-sparkle { font-size: 11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root[data-season=christmas] .season-lights > i, .holiday-border-lights i, .holiday-photo-lights i, :root[data-season=christmas] .holiday-sparkle, :root[data-season=christmas] .holiday-bauble { animation: none; opacity: .75; }
+}

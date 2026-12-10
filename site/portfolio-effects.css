@@ -166,3 +166,10 @@ body { background: var(--bg); }
   .home-main .hero h1.hero-title { margin-block: 22px; }
   .home-main .hero .hero-intro { font-size: clamp(17px, 4.8cqi, 21px); }
 }
+
+/* Keep the navigation beside the wordmark, with controls at the far right. */
+.site-header .header-inner { justify-content: flex-start; column-gap: 32px; }
+.site-header .header-controls { margin-left: auto; }
+@media (max-width: 760px) {
+  .site-header .header-inner { column-gap: 16px; }
+}

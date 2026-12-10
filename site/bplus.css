@@ -266,3 +266,7 @@ h2 { font-size:30px; letter-spacing:-.05em; font-weight:600; }
 @media (max-width: 760px) {
   .project-grid { grid-auto-rows: auto; }
 }
+
+/* Preserve Korean words and keep paragraphs distinct on reading pages. */
+:is(.page-intro h1,.page-intro p,.project-card h3,.project-card>p,.case-section h2,.case-section h3,.case-section p,.journey-list h3,.journey-list p,.cert-list h4,.case-table th,.case-table td){word-break:keep-all;overflow-wrap:break-word}
+.case-section p+p,.case-task p+p{margin-top:1em}

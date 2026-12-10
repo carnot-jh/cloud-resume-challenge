@@ -145,3 +145,15 @@ body { background: var(--bg); }
   .cert-list li:is(:hover, :focus-visible), .cert-list li:is(:hover, :focus-visible) .cert-icon { scale: 1; rotate: 0deg; }
   .journey-list li.is-active .journey-company { translate: none; }
 }
+
+/* A two-line introduction, with separate translated text and punctuation. */
+.home-main .hero h1.hero-title { font-size: clamp(1.8rem, 11.3cqi, 4.75rem); line-height: 1.24; letter-spacing: -.06em; margin-block: 24px; white-space: normal; }
+:root .home-main .hero h1.hero-title > span.hero-line { display: block; color: var(--ink); white-space: nowrap; }
+.hero-title .hero-greeting { font-size: .9em; font-weight: 550; }
+.hero-title .hero-name { font-weight: 750; }
+:root .home-main .hero h1.hero-title .hero-period { color: var(--accent); }
+@media (max-width: 760px) {
+  .home-main .hero h1.hero-title { margin-block: 22px; }
+}
+
+.hero-title .hero-line > span:not(.hero-period) { color: inherit; }

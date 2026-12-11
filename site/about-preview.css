@@ -220,3 +220,7 @@ html.life-dialog-open { overflow:hidden; scrollbar-gutter:stable; }
 .life-dialog[data-life=music] .life-photo{min-height:0;aspect-ratio:1;border:1px solid var(--line);border-radius:10px}
 .life-dialog[data-life=music] .life-dialog-copy p:not(.eyebrow){font-size:17px;line-height:1.95;word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:760px){.life-dialog[data-life=music]{width:calc(100% - 28px)}.life-dialog[data-life=music] .life-dialog-visual{padding:12px}}
+
+/* Only story-card thumbnails crop; expanded photos keep their full framing. */
+.life-card-button .life-cover{object-fit:cover;object-position:center center}
+.life-card-button[data-life=writing] .life-cover{object-position:left center}

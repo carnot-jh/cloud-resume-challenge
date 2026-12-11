@@ -178,7 +178,18 @@
     title.textContent = button.querySelector('.life-title').textContent;
     dialog.dataset.life = key;
     if (key === 'travel' || key === 'writing') visual.replaceChildren(buildGallery(key === 'travel' ? travelPhotos : writingPhotos, key));
-    else { setGalleryPhoto = null; visual.replaceChildren(button.querySelector('.life-photo').cloneNode(true)); }
+    else {
+      setGalleryPhoto = null;
+      const photo = button.querySelector('.life-photo').cloneNode(true);
+      const image = photo.querySelector('img[data-detail-src]');
+      if (image) {
+        image.src = image.dataset.detailSrc;
+        image.alt = isEnglish() ? image.dataset.detailAltEn : image.dataset.detailAltKo;
+        image.width = 1280;
+        image.height = 1280;
+      }
+      visual.replaceChildren(photo);
+    }
     body.replaceChildren(template.content.cloneNode(true));
     if (document.documentElement.lang === 'en') {
       body.querySelectorAll('[data-en]').forEach(item => { item.textContent = item.dataset.en; });

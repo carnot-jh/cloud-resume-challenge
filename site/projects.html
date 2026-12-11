@@ -30,6 +30,7 @@
 <script src="portfolio-effects.js?v=20261210-3" defer></script>
 <link rel="stylesheet" href="christmas-theme.css?v=20261210-4">
 <script src="christmas-theme.js?v=20261210-5" defer></script>
+<link rel="stylesheet" href="side-projects-preview.css?v=3">
 </head>
   <body>
 
@@ -53,7 +54,7 @@
       </div>
     </header>
 
-    <main id="main"><section class="shell page-intro"><p class="eyebrow">PROJECTS</p><h1 data-en="Projects">프로젝트</h1><p class="section-intro" data-en="Infrastructure built, operated, and tested through hands-on projects.">직접 구축하고 운영하며 검증한 인프라 프로젝트입니다.</p></section><section class="shell content-section"><div class="project-grid"><a class="project-card" href="/project-beet"><p class="eyebrow">BEET TEAM / 2026.11 ~ 2026.12</p><h3 data-en="Predictive Hybrid Resource Placement with OpenStack and K3s">OpenStack·K3s 통합 관측 기반 예측형 하이브리드 자원 배치 시스템</h3><p data-en="Developed an analyzer that predicts resource saturation from host, VM and container metrics and decides when to scale workers across OpenStack and AWS.">물리 호스트·VM·컨테이너 지표로 자원 포화를 예측하고, OpenStack과 AWS의 워커 증설·회수를 판단하는 분석 프로그램을 개발했습니다.</p><span class="card-bottom">Python · Prometheus · Grafana · OpenStack · K3s <span aria-hidden="true">↗</span></span></a>
+    <main id="main"><section class="shell page-intro"><p class="eyebrow">PROJECTS</p><h1 data-en="Projects">프로젝트</h1><p class="section-intro" data-en="Infrastructure built, operated, and tested through hands-on projects.">직접 구축하고 운영하며 검증한 인프라 프로젝트입니다.</p></section><section class="shell content-section featured-projects" aria-labelledby="featured-projects-title"><div class="section-heading"><div><h2 id="featured-projects-title" data-en="Selected Projects">대표 프로젝트</h2></div></div><div class="project-grid"><a class="project-card" href="/project-beet"><p class="eyebrow">BEET TEAM / 2026.11 ~ 2026.12</p><h3 data-en="Predictive Hybrid Resource Placement with OpenStack and K3s">OpenStack·K3s 통합 관측 기반 예측형 하이브리드 자원 배치 시스템</h3><p data-en="Developed an analyzer that predicts resource saturation from host, VM and container metrics and decides when to scale workers across OpenStack and AWS.">물리 호스트·VM·컨테이너 지표로 자원 포화를 예측하고, OpenStack과 AWS의 워커 증설·회수를 판단하는 분석 프로그램을 개발했습니다.</p><span class="card-bottom">Python · Prometheus · Grafana · OpenStack · K3s <span aria-hidden="true">↗</span></span></a>
 <a class="project-card" href="/project-hybrid"><p class="eyebrow">BEAVER TEAM / 2026.09 ~ 2026.10</p><h3 data-en="AWS High Availability & Failure Testing">AWS 기반 고가용성 아키텍처 구축 및 장애 주입 검증</h3><p data-en="Container images, EKS deployment, Kubernetes operations and failure demonstrations, with shared database support.">컨테이너 이미지와 EKS 배포 구성, Kubernetes 운영·장애 시연을 담당하고 DB 검증을 공동 지원한 기초프로젝트입니다.</p><span class="card-bottom">Docker · EKS · Kubernetes · MySQL <span aria-hidden="true">↗</span></span></a>
 <a class="project-card" href="/project-maintenance">
   <p class="eyebrow">STARKOFF / 2025.01 ~ 2025.12</p>
@@ -61,7 +62,10 @@
   <p data-en="Analyzed charger operating data to identify abnormal patterns and built a maintenance workflow connecting alerts with on-site inspections.">충전기 운영 데이터를 분석해 이상 패턴을 식별하고, 알림과 현장 점검으로 이어지는 유지보수 체계를 구축했습니다.</p>
   <span class="card-bottom">SQL · BigQuery · Excel <span aria-hidden="true">↗</span></span>
 </a>
-</div></section></main>
+</div></section><section class="shell side-projects-section" aria-labelledby="side-projects-title">
+ <div class="side-projects-intro"><h2 id="side-projects-title" data-en="Side Projects">사이드 프로젝트</h2></div>
+ <div class="side-projects-list"><a class="side-project-item" href="/project-resume"><span class="side-cloud-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 29h20a7 7 0 0 0 0-14 11 11 0 0 0-21-1 8 8 0 0 0 1 15Z"/><path d="m16 21 4-4 4 4m-4-4v17"/></svg></span><div class="side-project-row-copy"><h3>Cloud Resume Challenge</h3><p data-en="A personal portfolio on AWS with a serverless visitor counter, infrastructure as code, and automated deployments.">AWS에 개인 포트폴리오를 구축하고, 방문자 집계·인프라 코드·자동 배포를 연결했습니다.</p><span class="side-project-row-tech">AWS · Python · Terraform · GitHub Actions</span></div><span class="side-project-row-arrow" aria-hidden="true">↗</span></a></div>
+</section></main>
     <footer class="shell site-footer">
       <span>Park Jinho</span>
       <span>Cloud Resume Challenge</span>

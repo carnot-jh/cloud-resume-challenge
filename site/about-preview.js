@@ -21,7 +21,7 @@
     { src: 'assets/about-writing/blog.png', ko: '진호의 네이버 블로그 홈 화면', en: 'Jinho’s Naver blog homepage' },
     { src: 'assets/about-writing/meetup-first.png', ko: '제1회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the first blog friends gathering', crop: true },
     { src: 'assets/about-writing/meetup-second.png', ko: '제2회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the second blog friends gathering' },
-    { src: 'assets/about-writing/meetup-third.jpg', ko: '제3회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the third blog friends gathering' }
+    { src: 'assets/about-writing/meetup-third-v2.jpg', ko: '제3회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the third blog friends gathering' }
   ];
   const isEnglish = () => document.documentElement.lang === 'en';
   const arrowSvg = direction => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${direction === 'prev' ? 'm14 5-7 7 7 7' : 'm10 5 7 7-7 7'}"/></svg>`;

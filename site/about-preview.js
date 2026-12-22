@@ -18,7 +18,6 @@
     { src: 'assets/about-travel/campfire.png', ko: '모닥불 주위에 둘러앉아 불꽃놀이를 하는 모습', en: 'Gathered around a campfire holding sparklers' }
   ];
   const writingPhotos = [
-    { src: 'assets/about-writing/blog.png', ko: '진호의 네이버 블로그 홈 화면', en: 'Jinho’s Naver blog homepage' },
     { src: 'assets/about-writing/meetup-first.png', ko: '제1회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the first blog friends gathering', crop: true },
     { src: 'assets/about-writing/meetup-second.png', ko: '제2회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the second blog friends gathering' },
     { src: 'assets/about-writing/meetup-third-v2.jpg', ko: '제3회 진호의 블로그 서로이웃 모임 기념사진', en: 'Photo from the third blog friends gathering' }
